@@ -1,0 +1,47 @@
+appId: com.ilhadinamica.studio
+productName: Ilha Dinamica
+copyright: Copyright © 2026 Ilha Dinamica Studio
+directories:
+  output: release
+  buildResources: resources
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - package.json
+extraResources:
+  - from: resources/bin
+    to: bin
+    filter:
+      - "**/*"
+  - from: resources/icons
+    to: icons
+    filter:
+      - "**/*"
+win:
+  icon: resources/icon.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+  artifactName: "${productName}-${version}-${arch}.${ext}"
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: "Ilha Dinâmica"
+  runAfterFinish: true
+  artifactName: "Ilha-Dinamica-Setup-${version}.exe"
+portable:
+  artifactName: "Ilha-Dinamica-Portable-${version}.exe"
+linux:
+  target:
+    - AppImage
+    - deb
+  category: Utility
+  synopsis: Ilha Dinâmica Multiplataforma para Linux e Windows
+  artifactName: "Ilha-Dinamica-${version}-${arch}.${ext}"
